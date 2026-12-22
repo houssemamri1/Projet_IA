@@ -2,27 +2,27 @@
 
 > La documentation technique complète, incluant l'architecture, le flux de données, les modules, le schéma JSON, la configuration et le dépannage, est disponible dans [DOCUMENTATION.md](DOCUMENTATION.md).
 
-Pipeline Python 3.11+ local : extraction PyMuPDF, OCR Tesseract, JSON avec Ollama/Qwen, validation Pydantic et contr?les `Decimal`.
+Pipeline Python 3.11+ local : extraction PyMuPDF, OCR Tesseract, JSON avec Ollama/Qwen, validation Pydantic et contrôles `Decimal`.
 
 ## Architecture
 
-- `src/config.py` : configuration centralis?e.
+- `src/config.py` : configuration centralisée.
 - `src/extractor.py` : texte natif multipage.
-- `src/ocr.py` : OCR des PDF scann?s.
-- `src/ollama_client.py` : API `/api/generate`, JSON contraint, retries et sant?.
-- `src/prompts.py` : prompt d?extraction.
-- `src/validator.py` : Pydantic, normalisation et contr?les comptables.
+- `src/ocr.py` : OCR des PDF scannés.
+- `src/ollama_client.py` : API `/api/generate`, JSON contraint, retries et santé.
+- `src/prompts.py` : prompt d'extraction.
+- `src/validator.py` : Pydantic, normalisation et contrôles comptables.
 - `src/invoice_processor.py` : orchestration.
-- `src/file_manager.py` : SHA-256, doublons et sorties atomiques sans ?crasement.
-- `main.py` : scan automatique et r?sum?.
-- `examples/` : facture fictive et r?sultat attendu.
-- `server.py` : serveur MCP historique s?par?.
+- `src/file_manager.py` : SHA-256, doublons et sorties atomiques sans écrasement.
+- `main.py` : scan automatique et résumé.
+- `examples/` : facture fictive et résultat attendu.
+- `server.py` : serveur MCP historique séparé.
 
-Le mod?le est interchangeable via `OLLAMA_MODEL` et vaut `qwen2.5:0.5b` par d?faut.
+Le modèle est interchangeable via `OLLAMA_MODEL` et vaut `qwen2.5:0.5b` par défaut.
 
-## Pr?requis et installation
+## Prérequis et installation
 
-Pr?requis : Python 3.11+, Ollama d?marr?, mod?le t?l?charg? avec `ollama pull qwen2.5:0.5b`, Tesseract pour les scans.
+Prérequis : Python 3.11+, Ollama démarré, modèle téléchargé avec `ollama pull qwen2.5:0.5b`, Tesseract pour les scans.
 
 Windows :
 
@@ -40,29 +40,29 @@ python3 -m venv .venv
 cp .env.example .env
 ```
 
-Sous Debian/Ubuntu, installer `tesseract-ocr tesseract-ocr-fra`. Sous Windows, ajouter Tesseract ? `PATH` ou d?finir `TESSERACT_CMD` dans `.env`.
+Sous Debian/Ubuntu, installer `tesseract-ocr tesseract-ocr-fra`. Sous Windows, ajouter Tesseract à `PATH` ou définir `TESSERACT_CMD` dans `.env`.
 
-## Ex?cution
+## Exécution
 
-D?poser les PDF dans `factures/`, d?marrer Ollama et lancer `python main.py` dans l?environnement virtuel. Les JSON vont dans `output/` et les journaux dans `logs/`. Les sorties existantes ne sont pas ?cras?es et un hash SHA-256 ?vite le retraitement.
+Déposer les PDF dans `factures/`, démarrer Ollama et lancer `python main.py` dans l'environnement virtuel. Les JSON vont dans `output/` et les journaux dans `logs/`. Les sorties existantes ne sont pas écrasées et un hash SHA-256 évite le retraitement.
 
 ## Exemple et tests
 
-G?n?rer l?exemple avec `python examples/generate_sample_invoice.py`, puis copier `examples/facture_fictive.pdf` dans `factures/`. Le fichier `examples/resultat_attendu.json` montre la structure m?tier.
+Générer l'exemple avec `python examples/generate_sample_invoice.py`, puis copier `examples/facture_fictive.pdf` dans `factures/`. Le fichier `examples/resultat_attendu.json` montre la structure métier.
 
-Ex?cuter les tests avec `python -m pytest`. Ils couvrent extraction, PDF vide/scann?, Ollama, JSON invalide, Pydantic, calculs, doublons et g?n?ration JSON.
+Exécuter les tests avec `python -m pytest`. Ils couvrent extraction, PDF vide/scanné, Ollama, JSON invalide, Pydantic, calculs, doublons et génération JSON.
 
-## Contr?les
+## Contrôles
 
-Les dates sont normalis?es en `YYYY-MM-DD`, les absences en `null`, et les montants restent des `Decimal` durant les calculs. Les contr?les v?rifient $TotalHT + TVA = TotalTTC$, $Quantit? \times PrixUnitaireHT = TotalLigneHT$, les taux de TVA, les totaux et les champs obligatoires. Aucune valeur extraite n?est corrig?e automatiquement.
+Les dates sont normalisées en `YYYY-MM-DD`, les absences en `null`, et les montants restent des `Decimal` durant les calculs. Les contrôles vérifient $TotalHT + TVA = TotalTTC$, $Quantité \times PrixUnitaireHT = TotalLigneHT$, les taux de TVA, les totaux et les champs obligatoires. Aucune valeur extraite n'est corrigée automatiquement.
 
 ## Limites
 
-Qwen 2.5 0.5B est l?ger mais moins fiable sur les tableaux complexes et l?OCR bruit?. Le mode JSON garantit la syntaxe, pas l?exactitude. V?rifier `warnings`, `missing_fields` et `uncertain_fields`; un mod?le plus grand peut ?tre choisi sans modifier le code m?tier.
+Qwen 2.5 0.5B est léger mais moins fiable sur les tableaux complexes et l'OCR bruité. Le mode JSON garantit la syntaxe, pas l'exactitude. Vérifier `warnings`, `missing_fields` et `uncertain_fields`; un modèle plus grand peut être choisi sans modifier le code métier.
 
 ## Serveur MCP historique
 
-Les notes historiques ci-dessous concernent uniquement `server.py`, conserv? s?par?ment du pipeline. Il r?serve `stdout` au protocole stdio.
+Les notes historiques ci-dessous concernent uniquement `server.py`, conservé séparément du pipeline. Il réserve `stdout` au protocole stdio.
 
 # Qwen Ollama MCP
 
