@@ -1,4 +1,4 @@
-# Automatisation locale d'analyse de factures PDF
+# Automatisation locale d'analyse de factures PDF avec RAG
 
 > La documentation technique complète, incluant l'architecture, le flux de données, les modules, le schéma JSON, la configuration et le dépannage, est disponible dans [DOCUMENTATION.md](DOCUMENTATION.md).
 
