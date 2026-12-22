@@ -72,6 +72,8 @@ Serveur MCP Python local utilisant Ollama et `qwen3.5:0.8b`.
 
 - `ask_qwen` : envoie une question au modèle local.
 - `ollama_health` : vérifie l’API Ollama et la présence du modèle.
+- `ask_invoices` : interroge en RAG (LangChain + FAISS + Ollama) les factures déjà traitées dans `output/*.json`.
+- `reindex_invoices` : reconstruit l’index FAISS du RAG à partir de `output/*.json`.
 - Transport `stdio`, adapté à VS Code et aux autres clients MCP locaux.
 
 ## Prérequis
@@ -118,6 +120,12 @@ Variables disponibles dans `.vscode/mcp.json` :
 - `OLLAMA_HOST` : API locale, par défaut `http://127.0.0.1:11434`
 - `OLLAMA_MODEL` : modèle, par défaut `qwen3.5:0.8b`
 - `OLLAMA_MODELS` : dossier des modèles, actuellement `V:\ollama-models`
+
+Variables RAG disponibles dans `.env` (voir `.env.example`) :
+
+- `RAG_INDEX_DIR` : dossier de l’index FAISS, par défaut `output/.rag_index`
+- `RAG_EMBEDDING_MODEL` : modèle d’embedding, par défaut `nomic-embed-text`
+- `RAG_TOP_K` : nombre de documents retournés par recherche, par défaut `5`
 
 ## Tests
 
