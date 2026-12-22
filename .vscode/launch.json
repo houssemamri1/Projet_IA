@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug MCP server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\server.py",
+      "console": "integratedTerminal",
+      "env": {
+        "OLLAMA_HOST": "http://127.0.0.1:11434",
+        "OLLAMA_MODEL": "qwen3.5:0.8b",
+        "OLLAMA_MODELS": "V:\\ollama-models"
+      }
+    }
+  ]
+}

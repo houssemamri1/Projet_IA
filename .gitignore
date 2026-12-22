@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.DS_Store
+
+# Real invoices and their extractions must never be committed (see DOCUMENTATION.md §14)
+factures/*.pdf
+output/*.json
+output/.processed.json
+output/.rag_index/
+logs/*.log

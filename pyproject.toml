@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-invoice-automation"
+version = "1.0.0"
+description = "Local PDF invoice automation with Ollama, OCR and Decimal controls"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.3,<3",
+  "ollama>=0.6,<1",
+  "PyMySQL>=1.1,<2",
+  "PyMuPDF>=1.24,<2",
+  "pytesseract>=0.3.13,<1",
+  "paddleocr>=2.9,<3",
+  "paddlepaddle>=3,<4",
+  "Pillow>=11,<13",
+  "pydantic>=2.10,<3",
+  "requests>=2.32,<3",
+  "python-dotenv>=1.0,<2",
+  "langchain-core>=0.3,<0.4",
+  "langchain-ollama>=0.2,<0.3",
+  "faiss-cpu>=1.8,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

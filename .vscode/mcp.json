@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "qwen-ollama": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\server.py"
+      ],
+      "env": {
+        "OLLAMA_HOST": "http://127.0.0.1:11434",
+        "OLLAMA_MODEL": "qwen3.5:0.8b",
+        "OLLAMA_MODELS": "V:\\ollama-models"
+      }
+    },
+    "mysql-readonly": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\db_server.py"
+      ],
+      "envFile": "${workspaceFolder}\\.env"
+    }
+  }
+}
